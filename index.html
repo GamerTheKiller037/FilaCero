@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f6f5c">
+  <title>FilaCero · Pide antes, recoge sin fila</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">0</span>
+      <div>
+        <strong>FilaCero</strong>
+        <small>Pide antes, recoge sin fila</small>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="estudiante" class="active">Estudiante</button>
+      <button data-view="cafeteria">Cafetería</button>
+      <button data-view="indicadores">Indicadores</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== ESTUDIANTE ===================== -->
+    <section id="view-estudiante" class="view active">
+
+      <!-- Registro -->
+      <div id="registro" class="card narrow hidden">
+        <h2>Crea tu cuenta</h2>
+        <p class="muted">Solo necesitamos tu nombre y tu correo de la escuela.</p>
+        <form id="form-registro">
+          <label>Nombre completo
+            <input type="text" id="reg-nombre" required maxlength="80" autocomplete="name">
+          </label>
+          <label>Correo institucional
+            <input type="email" id="reg-correo" required maxlength="120" autocomplete="email">
+          </label>
+          <label class="check">
+            <input type="checkbox" id="reg-aviso" required>
+            <span>Leí y acepto el <a href="#" id="ver-aviso">aviso de privacidad</a>.</span>
+          </label>
+          <button type="submit" class="btn primary block">Entrar</button>
+        </form>
+      </div>
+
+      <!-- App estudiante -->
+      <div id="app-estudiante" class="hidden">
+        <div class="hello">
+          <span>Hola, <strong id="nombre-usuario"></strong></span>
+          <button class="link" id="cerrar-sesion">Cambiar de usuario</button>
+        </div>
+
+        <div class="grid-estudiante">
+          <div>
+            <div class="section-head">
+              <h2>Menú</h2>
+              <div class="chips" id="filtros"></div>
+            </div>
+            <div id="menu" class="menu"></div>
+          </div>
+
+          <aside class="card cart" id="carrito">
+            <h2>Tu pedido</h2>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+
+            <h3>¿A qué hora lo recoges?</h3>
+            <p class="muted tiny" id="dia-servicio"></p>
+            <div id="franjas" class="franjas"></div>
+
+            <button class="btn primary block" id="confirmar" disabled>Confirmar pedido</button>
+            <p class="muted tiny">Pagas al recoger en el mostrador de FilaCero.</p>
+          </aside>
+        </div>
+
+        <div class="section-head"><h2>Mis pedidos</h2></div>
+        <div id="mis-pedidos" class="pedidos"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CAFETERÍA ===================== -->
+    <section id="view-cafeteria" class="view">
+      <div id="login-cafe" class="card narrow">
+        <h2>Panel de la cafetería</h2>
+        <p class="muted">Solo para el personal autorizado.</p>
+        <form id="form-cafe">
+          <label>PIN de acceso
+            <input type="password" id="cafe-pin" inputmode="numeric" required>
+          </label>
+          <button class="btn primary block">Entrar al panel</button>
+          <p class="muted tiny">PIN de demostración: 2468. Se puede cambiar en <code>js/app.js</code>.</p>
+        </form>
+      </div>
+
+      <div id="panel-cafe" class="hidden">
+        <div class="section-head">
+          <h2>Pedidos</h2>
+          <div class="row gap">
+            <label class="inline">Pedidos máximos por horario
+              <input type="number" id="capacidad" min="1" max="50">
+            </label>
+            <button class="btn" id="salir-cafe">Salir</button>
+          </div>
+        </div>
+        <div id="tablero"></div>
+
+        <div class="section-head"><h2>Disponibilidad del menú</h2></div>
+        <div id="inventario" class="inventario"></div>
+      </div>
+    </section>
+
+    <!-- ===================== INDICADORES ===================== -->
+    <section id="view-indicadores" class="view">
+      <div class="section-head">
+        <h2>Indicadores del piloto</h2>
+        <div class="row gap">
+          <button class="btn" id="exportar">Descargar datos en CSV</button>
+          <button class="btn danger" id="borrar">Borrar todos los datos</button>
+        </div>
+      </div>
+      <p class="muted">Se calculan solo con los pedidos y encuestas registrados en la plataforma. Las metas son las definidas antes del piloto.</p>
+
+      <div class="card">
+        <h3>Datos de la fila normal</h3>
+        <p class="muted tiny">Captura aquí el tiempo promedio que midieron con cronómetro en la fila tradicional, para calcular la reducción del tiempo de espera.</p>
+        <div class="row gap wrap">
+          <label class="inline">Estudiantes invitados <input type="number" id="invitados" min="0"></label>
+          <label class="inline">Minutos promedio en fila normal <input type="number" id="min-fila" min="0" step="0.1"></label>
+          <label class="inline">Minutos promedio con FilaCero <input type="number" id="min-filacero" min="0" step="0.1"></label>
+        </div>
+      </div>
+
+      <div id="kpis" class="kpis"></div>
+    </section>
+  </main>
+
+  <!-- Encuesta -->
+  <dialog id="dlg-encuesta">
+    <form method="dialog" id="form-encuesta">
+      <h2>¿Cómo te fue?</h2>
+      <p class="muted">Tu opinión nos ayuda a mejorar. Son cinco preguntas.</p>
+      <fieldset>
+        <legend>1. Del 1 al 5, ¿qué tan fácil fue hacer tu pedido?</legend>
+        <div class="stars" data-name="facilidad"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Del 1 al 5, ¿qué tan satisfecho quedaste con el tiempo de entrega?</legend>
+        <div class="stars" data-name="tiempo"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. ¿Tu pedido llegó completo y correcto?</legend>
+        <label class="radio"><input type="radio" name="correcto" value="si" required> Sí</label>
+        <label class="radio"><input type="radio" name="correcto" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>4. ¿Volverías a usar FilaCero?</legend>
+        <label class="radio"><input type="radio" name="volveria" value="si" required> Sí</label>
+        <label class="radio"><input type="radio" name="volveria" value="tal vez"> Tal vez</label>
+        <label class="radio"><input type="radio" name="volveria" value="no"> No</label>
+      </fieldset>
+      <fieldset>
+        <legend>5. ¿Qué le cambiarías o agregarías?</legend>
+        <textarea name="comentario" rows="3" maxlength="500"></textarea>
+      </fieldset>
+      <div class="row gap end">
+        <button value="cancel" class="btn" formnovalidate>Ahora no</button>
+        <button value="ok" class="btn primary" id="enviar-encuesta">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Aviso de privacidad -->
+  <dialog id="dlg-aviso">
+    <h2>Aviso de privacidad simplificado</h2>
+    <p>El equipo de FilaCero es responsable del tratamiento de los datos personales que nos proporcionas: nombre y correo institucional.</p>
+    <p>Los usamos únicamente para identificar tus pedidos, avisarte cuando estén listos y calcular indicadores del piloto de forma agregada, sin publicar nombres.</p>
+    <p>No compartimos tus datos con terceros. Puedes pedir que se consulten, corrijan o eliminen escribiendo al equipo del proyecto.</p>
+    <p class="muted tiny">Elaborado conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+    <form method="dialog" class="row end"><button class="btn primary">Entendido</button></form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

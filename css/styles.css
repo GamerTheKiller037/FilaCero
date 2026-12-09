@@ -175,11 +175,12 @@ legend { font-size: .92rem; margin-bottom: .35rem; }
 .stars button.active { background: var(--naranja); border-color: var(--naranja); color: #fff; }
 
 .toast {
-  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(150%);
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(200%);
   background: var(--texto); color: #fff; padding: .7rem 1.1rem; border-radius: 12px;
-  transition: transform .25s ease; z-index: 50; max-width: 90%;
+  transition: transform .25s ease, visibility 0s linear .25s; z-index: 50; max-width: 90%;
+  visibility: hidden;
 }
-.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.show { transform: translateX(-50%) translateY(0); visibility: visible; transition: transform .25s ease; }
 
 @media (max-width: 800px) {
   .grid-estudiante { grid-template-columns: 1fr; }

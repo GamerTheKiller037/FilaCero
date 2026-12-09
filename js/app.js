@@ -385,7 +385,7 @@
         const lista = delDia.filter((p) => p.franja === fr);
         const pendientes = lista.filter((p) => p.estado !== 'entregado').length;
         return `<div class="columna">
-          <h3><span>${fr}</span><span class="muted tiny">${pendientes} pendientes</span></h3>
+          <h3><span>${fr}</span><span class="muted tiny">${pendientes} ${pendientes === 1 ? "pendiente" : "pendientes"}</span></h3>
           ${lista.map((p) => `<div class="orden">
             <div class="row" style="justify-content:space-between">
               <strong>${esc(p.numero)}</strong>
